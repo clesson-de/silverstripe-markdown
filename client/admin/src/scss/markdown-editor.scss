@@ -1,0 +1,46 @@
+// Markdown editor styles for Silverstripe CMS admin
+
+.markdown-editor__wrapper {
+    width: 100%;
+
+    .rc-md-editor {
+        border: 1px solid #ced5e1;
+        border-radius: 3px;
+
+        .rc-md-navigation {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #ced5e1;
+        }
+    }
+}
+
+.markdown-editor__preview.readonly {
+    padding: 10px;
+    background-color: #f8f9fa;
+    border: 1px solid #ced5e1;
+    border-radius: 3px;
+    min-height: 100px;
+
+    h1, h2, h3, h4, h5, h6 {
+        margin-top: 0.5em;
+        margin-bottom: 0.3em;
+    }
+
+    p {
+        margin-bottom: 0.5em;
+    }
+
+    code {
+        background-color: #e9ecef;
+        padding: 2px 4px;
+        border-radius: 3px;
+    }
+
+    pre {
+        background-color: #e9ecef;
+        padding: 10px;
+        border-radius: 3px;
+        overflow-x: auto;
+    }
+}
+

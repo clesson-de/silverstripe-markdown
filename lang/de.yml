@@ -1,0 +1,8 @@
+de:
+  Clesson\Silverstripe\Markdown\Forms\MarkdownEditorField:
+    SINGULARNAME: 'Markdown-Editor'
+    PLURALNAME: 'Markdown-Editoren'
+  Clesson\Silverstripe\Markdown\FieldTypes\DBMarkdown:
+    SINGULARNAME: 'Markdown'
+    PLURALNAME: 'Markdown'
+

@@ -1,0 +1,18 @@
+/**
+ * Markdown editor field styles for Silverstripe CMS admin.
+ */
+.markdown-editor {
+    .markdown-editor__wrapper {
+        border: 1px solid #ccc;
+        border-radius: 3px;
+    }
+
+    .markdown-editor__preview.readonly {
+        padding: 10px;
+        background: #f7f7f7;
+        border: 1px solid #ddd;
+        border-radius: 3px;
+        min-height: 100px;
+    }
+}
+

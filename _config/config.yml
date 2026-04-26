@@ -1,0 +1,14 @@
+---
+Name: markdown-config
+---
+
+SilverStripe\Core\Injector\Injector:
+  Markdown:
+    class: Clesson\Silverstripe\Markdown\FieldTypes\DBMarkdown
+
+SilverStripe\Admin\LeftAndMain:
+  extra_requirements_css:
+    - clesson-de/silverstripe-markdown:client/admin/dist/markdown-admin.css
+  extra_requirements_javascript:
+    - clesson-de/silverstripe-markdown:client/admin/dist/markdown-admin.js
+

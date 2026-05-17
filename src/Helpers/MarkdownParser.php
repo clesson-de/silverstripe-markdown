@@ -64,11 +64,11 @@ class MarkdownParser
         $html = preg_replace('/^[\-\*]\s+(.+)$/m', '<uli>$1</uli>', $html);
         $html = preg_replace('/(<uli>.*<\/uli>\n?)+/', '<ul>$0</ul>', $html);
         $html = str_replace(['<uli>', '</uli>'], ['<li>', '</li>'], $html);
+        // Remove whitespace between list items to prevent extra spacing in renderers
+        $html = preg_replace('/(<\/li>)\s*(<li>)/', '$1$2', $html);
+        $html = preg_replace('/(<ul>)\s*(<li>)/', '$1$2', $html);
+        $html = preg_replace('/(<\/li>)\s*(<\/ul>)/', '$1$2', $html);
 
-        // Ordered lists
-        $html = preg_replace('/^\d+\.\s+(.+)$/m', '<oli>$1</oli>', $html);
-        $html = preg_replace('/(<oli>.*<\/oli>\n?)+/', '<ol>$0</ol>', $html);
-        $html = str_replace(['<oli>', '</oli>'], ['<li>', '</li>'], $html);
 
         // Blockquotes
         $html = preg_replace('/^>\s+(.+)$/m', '<blockquote>$1</blockquote>', $html);
@@ -85,6 +85,9 @@ class MarkdownParser
             if (preg_match('/^<(h[1-6]|ul|ol|li|pre|blockquote|hr|div|table)/', $block)) {
                 return $block;
             }
+
+            // Convert single newlines to <br> for hard line breaks
+            $block = nl2br($block, false);
 
             return '<p>' . $block . '</p>';
         }, $blocks);
@@ -132,7 +135,6 @@ class MarkdownParser
 
         // Remove list markers
         $text = preg_replace('/^[\-\*]\s+/m', '', $text);
-        $text = preg_replace('/^\d+\.\s+/m', '', $text);
 
         // Remove blockquote markers
         $text = preg_replace('/^>\s+/m', '', $text);

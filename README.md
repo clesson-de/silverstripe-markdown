@@ -12,7 +12,8 @@ A Markdown editor form field for Silverstripe CMS, powered by [react-markdown-ed
 
 ## Requirements
 
-- Silverstripe Framework ^6.0
+- PHP 8.3 or newer within PHP 8 (`^8.3`)
+- SilverStripe 6 (Framework ^6.0)
 - Silverstripe Admin ^3.0
 - Node.js 20 (for frontend development)
 
@@ -27,6 +28,12 @@ After installation, expose the vendor assets:
 ```bash
 composer vendor-expose
 ```
+
+## Configuration
+
+The module's `_config/config.yml` registers the `Markdown` database field and
+loads the editor's CSS and JavaScript in the CMS. Editor options can be set on
+individual fields as described below.
 
 ## Usage
 
@@ -166,4 +173,3 @@ The underlying library also supports [custom plugins](https://github.com/HarryCh
 ## License
 
 BSD-3-Clause. See [LICENSE](LICENSE).
-

@@ -1,7 +1,23 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import MdEditor from 'react-markdown-editor-lite';
 import MarkdownEditorField from './components/MarkdownEditor';
 import './styles/markdown-editor.scss';
+
+/** Locale name under which the CMS translations are registered in the editor. */
+const EDITOR_LOCALE = 'silverstripe';
+
+/**
+ * Registers the translated editor texts delivered by the PHP field and activates them.
+ *
+ * The editor's locale is global, so every field on the page shares the same texts.
+ *
+ * @param {object} translations - Editor locale keys mapped to translated texts.
+ */
+const applyEditorTranslations = (translations) => {
+    MdEditor.addLocale(EDITOR_LOCALE, translations);
+    MdEditor.useLocale(EDITOR_LOCALE);
+};
 
 /**
  * Mounts a React MarkdownEditorField into every .markdown-editor__mount
@@ -25,6 +41,10 @@ jQuery.entwine('ss', ($) => {
             const initialValue = container.dataset.initialValue
                 ? JSON.parse(container.dataset.initialValue)
                 : '';
+
+            if (container.dataset.translations) {
+                applyEditorTranslations(JSON.parse(container.dataset.translations));
+            }
 
             const root = ReactDOM.createRoot(container);
             container._reactRoot = root;

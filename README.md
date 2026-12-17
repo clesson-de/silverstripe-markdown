@@ -9,6 +9,7 @@ A Markdown editor form field for Silverstripe CMS, powered by [react-markdown-ed
 - Automatic form scaffolding support
 - Readonly mode renders Markdown as HTML
 - Toolbar with common Markdown formatting options
+- Toolbar texts in English, German, French, Italian, Dutch and Spanish
 
 ## Requirements
 
@@ -140,6 +141,13 @@ $field = MarkdownEditorField::create('Content', 'Content')
 | `DIVIDER` | — | Visual separator between buttons |
 
 Use `MarkdownToolbarButton::all()` to get all available buttons as an array.
+
+### Translations
+
+The toolbar tooltips and editor dialogs follow the CMS user's locale. The module ships
+translations for English, German, French, Italian, Dutch and Spanish in `lang/`. To change a
+text, override its key (e.g. `BTN_HEADER`) under
+`Clesson\Silverstripe\Markdown\Forms\MarkdownEditorField` in your project's language files.
 
 ### Template output
 

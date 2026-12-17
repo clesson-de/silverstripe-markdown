@@ -17280,50 +17280,6 @@
 	var clientExports = requireClient();
 	var ReactDOM = /*@__PURE__*/getDefaultExportFromCjs(clientExports);
 
-	function _arrayLikeToArray(r, a) {
-	  (null == a || a > r.length) && (a = r.length);
-	  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-	  return n;
-	}
-	function _iterableToArrayLimit(r, l) {
-	  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-	  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
-	  if (null != t) {
-	    var e,
-	      n,
-	      i,
-	      a,
-	      o = [],
-	      u = true,
-	      f = false;
-	    try {
-	      if (i = (t = t.call(r)).next, 0 === l) ; else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0);
-	    } catch (r) {
-	      f = true, n = r;
-	    } finally {
-	      try {
-	        if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return;
-	      } finally {
-	        if (f) throw n;
-	      }
-	    }
-	    return o;
-	  }
-	}
-	function _nonIterableRest() {
-	  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-	}
-	function _slicedToArray(r, e) {
-	  return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
-	}
-	function _unsupportedIterableToArray(r, a) {
-	  if (r) {
-	    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-	    var t = {}.toString.call(r).slice(8, -1);
-	    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-	  }
-	}
-
 	class DropList extends React.Component {
 	    constructor(props){
 	        super(props);
@@ -19808,6 +19764,50 @@
 	editor.use(modeToggle);
 	editor.use(FullScreen);
 	const src = editor;
+
+	function _arrayLikeToArray(r, a) {
+	  (null == a || a > r.length) && (a = r.length);
+	  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+	  return n;
+	}
+	function _iterableToArrayLimit(r, l) {
+	  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+	  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
+	  if (null != t) {
+	    var e,
+	      n,
+	      i,
+	      a,
+	      o = [],
+	      u = true,
+	      f = false;
+	    try {
+	      if (i = (t = t.call(r)).next, 0 === l) ; else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0);
+	    } catch (r) {
+	      f = true, n = r;
+	    } finally {
+	      try {
+	        if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return;
+	      } finally {
+	        if (f) throw n;
+	      }
+	    }
+	    return o;
+	  }
+	}
+	function _nonIterableRest() {
+	  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+	}
+	function _slicedToArray(r, e) {
+	  return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+	}
+	function _unsupportedIterableToArray(r, a) {
+	  if (r) {
+	    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+	    var t = {}.toString.call(r).slice(8, -1);
+	    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+	  }
+	}
 
 	/* eslint-disable no-bitwise */
 
@@ -28506,6 +28506,21 @@
 	  }, /*#__PURE__*/React.createElement(src, editorProps));
 	};
 
+	/** Locale name under which the CMS translations are registered in the editor. */
+	var EDITOR_LOCALE = 'silverstripe';
+
+	/**
+	 * Registers the translated editor texts delivered by the PHP field and activates them.
+	 *
+	 * The editor's locale is global, so every field on the page shares the same texts.
+	 *
+	 * @param {object} translations - Editor locale keys mapped to translated texts.
+	 */
+	var applyEditorTranslations = function applyEditorTranslations(translations) {
+	  src.addLocale(EDITOR_LOCALE, translations);
+	  src.useLocale(EDITOR_LOCALE);
+	};
+
 	/**
 	 * Mounts a React MarkdownEditorField into every .markdown-editor__mount
 	 * container that appears in the DOM, using jQuery Entwine.
@@ -28524,6 +28539,9 @@
 	      var toolbarButtons = container.dataset.toolbarButtons ? JSON.parse(container.dataset.toolbarButtons) : null;
 	      var textarea = document.getElementById(editorId + '_textarea');
 	      var initialValue = container.dataset.initialValue ? JSON.parse(container.dataset.initialValue) : '';
+	      if (container.dataset.translations) {
+	        applyEditorTranslations(JSON.parse(container.dataset.translations));
+	      }
 	      var root = ReactDOM.createRoot(container);
 	      container._reactRoot = root;
 	      root.render(/*#__PURE__*/React.createElement(MarkdownEditorField, {

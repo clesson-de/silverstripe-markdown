@@ -18,6 +18,7 @@
                 data-rows="$Rows"
                 data-preview-only="$PreviewOnly"
                 data-initial-value="$InitialValueJSON.ATT"
+                data-translations="$EditorTranslationsJSON.ATT"
                 <% if $ToolbarButtonsJSON %>data-toolbar-buttons="$ToolbarButtonsJSON.ATT"<% end_if %>
             ></div>
         <% end_if %>

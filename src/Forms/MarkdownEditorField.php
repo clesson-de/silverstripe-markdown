@@ -36,6 +36,7 @@ class MarkdownEditorField extends FormField
     private static array $casting = [
         'ValueForTextarea' => 'HTMLFragment',
         'InitialValueJSON' => 'HTMLFragment',
+        'EditorTranslationsJSON' => 'HTMLFragment',
     ];
 
     /**
@@ -231,6 +232,56 @@ class MarkdownEditorField extends FormField
     public function getInitialValueJSON(): string
     {
         return json_encode((string) $this->dataValue(), JSON_UNESCAPED_UNICODE);
+    }
+
+    /**
+     * Returns the translated editor texts, keyed by the locale keys of react-markdown-editor-lite.
+     *
+     * The editor ships English and Chinese texts only. These translations come from the
+     * module's language files, so the toolbar follows the CMS user's locale.
+     *
+     * @return array<string, string>
+     */
+    public function getEditorTranslations(): array
+    {
+        return [
+            'clearTip' => _t(__CLASS__ . '.CLEAR_TIP', 'Clear all content?'),
+            'btnHeader' => _t(__CLASS__ . '.BTN_HEADER', 'Heading'),
+            'btnClear' => _t(__CLASS__ . '.BTN_CLEAR', 'Clear'),
+            'btnBold' => _t(__CLASS__ . '.BTN_BOLD', 'Bold'),
+            'btnItalic' => _t(__CLASS__ . '.BTN_ITALIC', 'Italic'),
+            'btnUnderline' => _t(__CLASS__ . '.BTN_UNDERLINE', 'Underline'),
+            'btnStrikethrough' => _t(__CLASS__ . '.BTN_STRIKETHROUGH', 'Strikethrough'),
+            'btnUnordered' => _t(__CLASS__ . '.BTN_UNORDERED', 'Bulleted list'),
+            'btnOrdered' => _t(__CLASS__ . '.BTN_ORDERED', 'Numbered list'),
+            'btnQuote' => _t(__CLASS__ . '.BTN_QUOTE', 'Quote'),
+            'btnLineBreak' => _t(__CLASS__ . '.BTN_LINE_BREAK', 'Line break'),
+            'btnInlineCode' => _t(__CLASS__ . '.BTN_INLINE_CODE', 'Inline code'),
+            'btnCode' => _t(__CLASS__ . '.BTN_CODE', 'Code block'),
+            'btnTable' => _t(__CLASS__ . '.BTN_TABLE', 'Table'),
+            'btnImage' => _t(__CLASS__ . '.BTN_IMAGE', 'Image'),
+            'btnLink' => _t(__CLASS__ . '.BTN_LINK', 'Link'),
+            'btnUndo' => _t(__CLASS__ . '.BTN_UNDO', 'Undo'),
+            'btnRedo' => _t(__CLASS__ . '.BTN_REDO', 'Redo'),
+            'btnFullScreen' => _t(__CLASS__ . '.BTN_FULL_SCREEN', 'Full screen'),
+            'btnExitFullScreen' => _t(__CLASS__ . '.BTN_EXIT_FULL_SCREEN', 'Exit full screen'),
+            'btnModeEditor' => _t(__CLASS__ . '.BTN_MODE_EDITOR', 'Show editor only'),
+            'btnModePreview' => _t(__CLASS__ . '.BTN_MODE_PREVIEW', 'Show preview only'),
+            'btnModeAll' => _t(__CLASS__ . '.BTN_MODE_ALL', 'Show editor and preview'),
+            'selectTabMap' => _t(__CLASS__ . '.SELECT_TAB_MAP', 'Input when pressing the Tab key'),
+            'tab' => _t(__CLASS__ . '.TAB', 'Tab'),
+            'spaces' => _t(__CLASS__ . '.SPACES', 'Spaces'),
+        ];
+    }
+
+    /**
+     * Returns the translated editor texts as a JSON-encoded string for use in templates.
+     *
+     * @return string
+     */
+    public function getEditorTranslationsJSON(): string
+    {
+        return json_encode($this->getEditorTranslations(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
 
     /**

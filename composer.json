@@ -19,7 +19,7 @@
         ]
     },
     "require-dev": {
-        "clesson-de/silverstripe-codeguard": "*"
+        "clesson-de/silverstripe-codeguard": "^0.0.3"
     },
     "config": {
         "allow-plugins": {

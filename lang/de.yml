@@ -12,7 +12,7 @@ de:
     BTN_UNORDERED: 'Aufzählung'
     BTN_ORDERED: 'Nummerierte Liste'
     BTN_QUOTE: 'Zitat'
-    BTN_LINE_BREAK: 'Zeilenumbruch'
+    BTN_LINE_BREAK: 'Trennlinie'
     BTN_INLINE_CODE: 'Inline-Code'
     BTN_CODE: 'Codeblock'
     BTN_TABLE: 'Tabelle'

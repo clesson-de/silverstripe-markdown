@@ -127,13 +127,13 @@ $field = MarkdownEditorField::create('Content', 'Content')
 | `LIST_UNORDERED` | Unordered list | Bullet list |
 | `LIST_ORDERED` | Ordered list | Numbered list |
 | `BLOCK_QUOTE` | Block quote | Blockquote |
-| `BLOCK_WRAP` | Block wrap | Line break / wrap |
+| `BLOCK_WRAP` | Block wrap | Horizontal rule (`---`) |
 | `BLOCK_CODE_INLINE` | Inline code | `Inline code` |
 | `BLOCK_CODE_BLOCK` | Code block | Fenced code block |
 | `TABLE` | Table | Table |
 | `IMAGE` | Image | Image |
 | `LINK` | Link | Hyperlink |
-| `CLEAR` | Clear | Clear formatting |
+| `CLEAR` | Clear | Remove the entire content (asks for confirmation) |
 | `LOGGER` | Undo / Redo | Undo and redo |
 | `MODE_TOGGLE` | Mode toggle | Switch between edit/preview/split |
 | `FULL_SCREEN` | Full screen | Toggle full-screen mode |

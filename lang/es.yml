@@ -12,7 +12,7 @@ es:
     BTN_UNORDERED: 'Lista con viñetas'
     BTN_ORDERED: 'Lista numerada'
     BTN_QUOTE: 'Cita'
-    BTN_LINE_BREAK: 'Salto de línea'
+    BTN_LINE_BREAK: 'Línea horizontal'
     BTN_INLINE_CODE: 'Código en línea'
     BTN_CODE: 'Bloque de código'
     BTN_TABLE: 'Tabla'

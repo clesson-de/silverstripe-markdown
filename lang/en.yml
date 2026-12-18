@@ -12,7 +12,7 @@ en:
     BTN_UNORDERED: 'Bulleted list'
     BTN_ORDERED: 'Numbered list'
     BTN_QUOTE: 'Quote'
-    BTN_LINE_BREAK: 'Line break'
+    BTN_LINE_BREAK: 'Horizontal line'
     BTN_INLINE_CODE: 'Inline code'
     BTN_CODE: 'Code block'
     BTN_TABLE: 'Table'

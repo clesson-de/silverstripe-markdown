@@ -12,7 +12,7 @@ nl:
     BTN_UNORDERED: 'Opsomming'
     BTN_ORDERED: 'Genummerde lijst'
     BTN_QUOTE: 'Citaat'
-    BTN_LINE_BREAK: 'Regeleinde'
+    BTN_LINE_BREAK: 'Horizontale lijn'
     BTN_INLINE_CODE: 'Inline code'
     BTN_CODE: 'Codeblok'
     BTN_TABLE: 'Tabel'

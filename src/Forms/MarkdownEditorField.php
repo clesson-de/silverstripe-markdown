@@ -23,6 +23,7 @@ use SilverStripe\ORM\DataObjectInterface;
  */
 class MarkdownEditorField extends FormField
 {
+    /** Height of the editor in textarea rows unless setRows() is used. */
     private const DEFAULT_ROWS = 15;
 
     /**
@@ -255,7 +256,7 @@ class MarkdownEditorField extends FormField
             'btnUnordered' => _t(__CLASS__ . '.BTN_UNORDERED', 'Bulleted list'),
             'btnOrdered' => _t(__CLASS__ . '.BTN_ORDERED', 'Numbered list'),
             'btnQuote' => _t(__CLASS__ . '.BTN_QUOTE', 'Quote'),
-            'btnLineBreak' => _t(__CLASS__ . '.BTN_LINE_BREAK', 'Line break'),
+            'btnLineBreak' => _t(__CLASS__ . '.BTN_LINE_BREAK', 'Horizontal line'),
             'btnInlineCode' => _t(__CLASS__ . '.BTN_INLINE_CODE', 'Inline code'),
             'btnCode' => _t(__CLASS__ . '.BTN_CODE', 'Code block'),
             'btnTable' => _t(__CLASS__ . '.BTN_TABLE', 'Table'),

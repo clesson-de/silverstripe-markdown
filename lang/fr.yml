@@ -12,7 +12,7 @@ fr:
     BTN_UNORDERED: 'Liste à puces'
     BTN_ORDERED: 'Liste numérotée'
     BTN_QUOTE: 'Citation'
-    BTN_LINE_BREAK: 'Saut de ligne'
+    BTN_LINE_BREAK: 'Ligne horizontale'
     BTN_INLINE_CODE: 'Code en ligne'
     BTN_CODE: 'Bloc de code'
     BTN_TABLE: 'Tableau'

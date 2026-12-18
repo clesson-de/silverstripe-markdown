@@ -12,7 +12,7 @@ it:
     BTN_UNORDERED: 'Elenco puntato'
     BTN_ORDERED: 'Elenco numerato'
     BTN_QUOTE: 'Citazione'
-    BTN_LINE_BREAK: 'Interruzione di riga'
+    BTN_LINE_BREAK: 'Linea orizzontale'
     BTN_INLINE_CODE: 'Codice in linea'
     BTN_CODE: 'Blocco di codice'
     BTN_TABLE: 'Tabella'

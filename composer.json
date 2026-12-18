@@ -1,12 +1,35 @@
 {
     "name": "clesson-de/silverstripe-markdown",
-    "description": "Markdown editor form field for Silverstripe CMS using react-markdown-editor-lite",
+    "description": "Markdown editor form field for Silverstripe CMS with live preview, powered by react-markdown-editor-lite.",
     "type": "silverstripe-vendormodule",
+    "keywords": [
+        "silverstripe",
+        "cms",
+        "markdown",
+        "editor",
+        "formfield",
+        "react"
+    ],
+    "homepage": "https://github.com/clesson-de/silverstripe-markdown",
     "license": "BSD-3-Clause",
+    "authors": [
+        {
+            "name": "Kai Feldmaier",
+            "email": "kai.feldmaier@clesson.de",
+            "homepage": "https://clesson.de"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/clesson-de/silverstripe-markdown/issues",
+        "source": "https://github.com/clesson-de/silverstripe-markdown"
+    },
     "require": {
         "php": "^8.3",
         "silverstripe/framework": "^6.0",
         "silverstripe/admin": "^3.0"
+    },
+    "require-dev": {
+        "clesson-de/silverstripe-codeguard": "^0.0.3"
     },
     "autoload": {
         "psr-4": {
@@ -17,9 +40,6 @@
         "expose": [
             "client/admin/dist"
         ]
-    },
-    "require-dev": {
-        "clesson-de/silverstripe-codeguard": "^0.0.3"
     },
     "config": {
         "allow-plugins": {
